@@ -1,0 +1,66 @@
+﻿@model List<Kitap>
+@{
+    ViewData["Title"] = "Kitaplar";
+    var turler = ViewBag.KitapTurleri as List<KitapTuru> ?? new List<KitapTuru>();
+    var turAdlari = ViewBag.KitapTuruAdlari as Dictionary<int, string> ?? new Dictionary<int, string>();
+    int? seciliTurId = ViewBag.SeciliTurId as int?;
+    var seciliTur = ViewBag.SeciliTur as KitapTuru;
+}
+
+<div class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>@(seciliTur != null ? $"{seciliTur.Ad} Kitapları" : "Tüm Kitaplar")</h2>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Ana Sayfaya Dön</a>
+    </div>
+
+    <div class="mb-4 d-flex flex-wrap gap-2">
+        <a asp-controller="Home" asp-action="Kitaplar" asp-route-turId=""
+           class="btn btn-sm @(seciliTurId == null ? "btn-primary" : "btn-outline-primary")">
+            Tümü
+        </a>
+        @foreach (var tur in turler)
+        {
+            <a asp-controller="Home" asp-action="Kitaplar" asp-route-turId="@tur.Id"
+               class="btn btn-sm @(seciliTurId == tur.Id ? "btn-primary" : "btn-outline-primary")">
+                @tur.Ad
+            </a>
+        }
+    </div>
+
+    @if (Model.Any())
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Kitap Adı</th>
+                    <th>Yazar</th>
+                    <th>Tanım</th>
+                    <th>Tür</th>
+                    <th>Fiyat</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var kitap in Model)
+                {
+                    <tr>
+                        <td>@kitap.KitapAdi</td>
+                        <td>@kitap.Yazar</td>
+                        <td>@kitap.Tanim</td>
+                        <td>
+                            @(turAdlari.ContainsKey(kitap.KitapTuruId)
+                                ? turAdlari[kitap.KitapTuruId]
+                                : kitap.KitapTuruId.ToString())
+                        </td>
+                        <td>@kitap.Fiyat ₺</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-secondary">
+            Gösterilecek kitap bulunamadı.
+        </div>
+    }
+</div>

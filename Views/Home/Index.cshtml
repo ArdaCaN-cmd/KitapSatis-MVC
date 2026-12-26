@@ -1,0 +1,75 @@
+﻿@model List<Kitap>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var turler = ViewBag.KitapTurleri as List<KitapTuru> ?? new List<KitapTuru>();
+    int? seciliTurId = ViewBag.SeciliTurId as int?;
+    var seciliTur = ViewBag.SeciliTur as KitapTuru;
+}
+
+<div class="mt-4">
+    <div class="alert alert-info d-flex justify-content-between align-items-center">
+        <div>
+            @if (seciliTur != null)
+            {
+                <span><strong>@seciliTur.Ad</strong> türünde <strong>@ViewBag.KitapSayisi</strong> kitap listeleniyor.</span>
+            }
+            else
+            {
+                <span>Toplam <strong>@ViewBag.KitapSayisi</strong> kitap kayıtlı.</span>
+            }
+        </div>
+        <a asp-controller="Home" asp-action="Kitaplar" class="btn btn-sm btn-primary">Tüm Kitaplar Sayfası</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <h4>Kitap Türleri</h4>
+            <div class="list-group">
+                <a asp-controller="Home" asp-action="Index" asp-route-turId=""
+                   class="list-group-item list-group-item-action @(seciliTurId == null ? "active" : "")">
+                    Tümü
+                </a>
+                @foreach (var tur in turler)
+                {
+                    <a asp-controller="Home" asp-action="Index" asp-route-turId="@tur.Id"
+                       class="list-group-item list-group-item-action @(seciliTurId == tur.Id ? "active" : "")">
+                        @tur.Ad
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <h4>@(seciliTur != null ? $"{seciliTur.Ad} Kitapları" : "Öne Çıkan Kitaplar")</h4>
+            @if (Model.Any())
+            {
+                <div class="row">
+                    @foreach (var kitap in Model)
+                    {
+                        <div class="col-sm-6 col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">@kitap.KitapAdi</h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">@kitap.Yazar</h6>
+                                    <p class="card-text">@kitap.Tanim</p>
+                                    <div class="mt-auto">
+                                        <p class="fw-bold mb-2">@kitap.Fiyat ₺</p>
+                                        <a asp-controller="Home" asp-action="Detay" asp-route-id="@kitap.Id" class="btn btn-sm btn-outline-primary">
+                                            Kitaba Git
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-secondary">
+                    Bu türde henüz kitap bulunmuyor.
+                </div>
+            }
+        </div>
+    </div>
+</div>

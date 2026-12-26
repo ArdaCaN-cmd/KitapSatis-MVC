@@ -1,0 +1,85 @@
+﻿@model List<SepetItem>
+@{
+    ViewData["Title"] = "Sepetim";
+    double genelToplam = ViewBag.GenelToplam ?? 0;
+}
+
+<div class="mt-4">
+    <h2 class="text-primary mb-4">Sepetim</h2>
+
+    @if (TempData["basarili"] != null)
+    {
+        <div class="alert alert-success">@TempData["basarili"]</div>
+    }
+
+    @if (Model.Any())
+    {
+        <table class="table table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>Kitap Adı</th>
+                    <th>Yazar</th>
+                    <th>Birim Fiyat</th>
+                    <th style="width:160px;">Adet</th>
+                    <th>Toplam</th>
+                    <th style="width:100px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.KitapAdi</td>
+                        <td>@item.Yazar</td>
+                        <td>@item.Fiyat ₺</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <a asp-controller="Sepet" asp-action="Azalt" asp-route-id="@item.KitapId" class="btn btn-sm btn-outline-secondary">-</a>
+                                <span class="fw-bold">@item.Adet</span>
+                                <a asp-controller="Sepet" asp-action="Arttir" asp-route-id="@item.KitapId" class="btn btn-sm btn-outline-secondary">+</a>
+                            </div>
+                        </td>
+                        <td class="fw-bold">@item.Toplam ₺</td>
+                        <td>
+                            <a asp-controller="Sepet" asp-action="Sil" asp-route-id="@item.KitapId" class="btn btn-sm btn-danger">Kaldır</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <a asp-controller="Sepet" asp-action="Temizle" class="btn btn-outline-danger">Sepeti Temizle</a>
+            <h4 class="mb-0">Genel Toplam: <span class="text-success fw-bold">@genelToplam ₺</span></h4>
+        </div>
+
+        <div class="card border-primary">
+            <div class="card-body">
+                <h4 class="card-title text-primary mb-3">Teslimat Bilgileri ve Satın Alma</h4>
+                <form asp-controller="Sepet" asp-action="SatinAl" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Ad Soyad</label>
+                            <input type="text" name="adSoyad" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Telefon</label>
+                            <input type="text" name="telefon" class="form-control" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Teslimat Adresi</label>
+                            <textarea name="adres" class="form-control" rows="2" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-lg btn-success mt-3">Siparişi Tamamla (@genelToplam ₺)</button>
+                </form>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-secondary">
+            Sepetiniz şu an boş. <a asp-controller="Home" asp-action="Index">Kitaplara göz atmak için tıklayın.</a>
+        </div>
+    }
+</div>

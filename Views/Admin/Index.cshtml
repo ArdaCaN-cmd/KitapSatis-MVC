@@ -1,0 +1,83 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Admin Paneli";
+}
+@model List<Siparis>
+
+<div class="mt-4">
+    <h2 class="text-primary mb-4">Admin Paneli</h2>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-primary h-100">
+                <div class="card-body">
+                    <h4 class="card-title">Kitap Türü Yönetimi</h4>
+                    <p class="card-text">Kayıtlı Tür Sayısı: <strong>@ViewBag.TurSayisi</strong></p>
+                    <a asp-controller="KitapTuru" asp-action="Index" class="btn btn-primary">Türleri Yönet</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-primary h-100">
+                <div class="card-body">
+                    <h4 class="card-title">Kitap Yönetimi</h4>
+                    <p class="card-text">Kayıtlı Kitap Sayısı: <strong>@ViewBag.KitapSayisi</strong></p>
+                    <a asp-controller="Kitap" asp-action="Index" class="btn btn-primary">Kitapları Yönet</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-primary h-100">
+                <div class="card-body">
+                    <h4 class="card-title">Sipariş Yönetimi</h4>
+                    <p class="card-text">Kayıtlı Sipariş Sayısı: <strong>@ViewBag.SiparisSayisi</strong></p>
+                    <a asp-controller="Admin" asp-action="Siparisler" class="btn btn-primary">Tüm Siparişleri Gör</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="text-primary mb-3">Son Siparişler</h3>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-bordered table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Sipariş Kodu</th>
+                    <th>Müşteri</th>
+                    <th>Telefon</th>
+                    <th>Adres</th>
+                    <th>Kitaplar</th>
+                    <th>Toplam</th>
+                    <th>Tarih</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var siparis in Model.Take(10))
+                {
+                    <tr>
+                        <td><strong>@siparis.SiparisKodu</strong></td>
+                        <td>@siparis.AdSoyad</td>
+                        <td>@siparis.Telefon</td>
+                        <td>@siparis.Adres</td>
+                        <td>
+                            <ul class="mb-0 ps-3">
+                                @foreach (var detay in siparis.Detaylar)
+                                {
+                                    <li>@detay.KitapAdi (x@detay.Adet) - @detay.BirimFiyat ₺</li>
+                                }
+                            </ul>
+                        </td>
+                        <td class="fw-bold text-success">@siparis.ToplamTutar ₺</td>
+                        <td>@siparis.SiparisTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-secondary">Henüz kayıtlı sipariş yok.</div>
+    }
+</div>

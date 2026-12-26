@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Sipariş Tamamlandı";
+}
+
+<div class="mt-5">
+    <div class="card border-success shadow-sm">
+        <div class="card-body p-4 text-center">
+            <h2 class="text-success mb-3">Siparişiniz Alındı!</h2>
+            <p class="fs-5">Sipariş Kodunuz: <strong>@ViewBag.SiparisKodu</strong></p>
+            <p>Teşekkürler <strong>@ViewBag.AdSoyad</strong>, toplam <strong>@ViewBag.ToplamTutar ₺</strong> tutarındaki siparişiniz hazırlandı.</p>
+            <p class="text-muted">Teslimat Adresi: @ViewBag.Adres | Tel: @ViewBag.Telefon</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Ana Sayfaya Dön</a>
+        </div>
+    </div>
+</div>
