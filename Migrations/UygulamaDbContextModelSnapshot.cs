@@ -93,6 +93,10 @@ namespace WebApplication1.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("SiparisKodu")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

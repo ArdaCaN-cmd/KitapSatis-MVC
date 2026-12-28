@@ -10,6 +10,11 @@
         <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">Admin Paneline Dön</a>
     </div>
 
+    @if (TempData["basarili"] != null)
+    {
+        <div class="alert alert-success">@TempData["basarili"]</div>
+    }
+
     @if (Model != null && Model.Any())
     {
         @foreach (var siparis in Model)
@@ -18,12 +23,13 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <div>
                         <strong>@siparis.SiparisKodu</strong> — @siparis.AdSoyad (@siparis.Telefon)
+                        <span class="badge bg-info text-dark ms-2">@siparis.Durum</span>
                     </div>
                     <span class="text-muted">@siparis.SiparisTarihi.ToString("dd.MM.yyyy HH:mm")</span>
                 </div>
                 <div class="card-body">
                     <p class="mb-2"><strong>Adres:</strong> @siparis.Adres</p>
-                    <table class="table table-sm table-bordered mb-2">
+                    <table class="table table-sm table-bordered mb-3">
                         <thead>
                             <tr>
                                 <th>Kitap</th>
@@ -42,7 +48,29 @@
                             }
                         </tbody>
                     </table>
-                    <div class="text-end fw-bold text-success">Toplam: @siparis.ToplamTutar ₺</div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div class="fw-bold text-success fs-5">Toplam: @siparis.ToplamTutar ₺</div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <form asp-controller="Admin" asp-action="SiparisDurumGuncelle" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="id" value="@siparis.Id" />
+                                <select name="durum" class="form-select form-select-sm" style="width: auto;">
+                                    <option value="Sipariş Alındı" selected="@(siparis.Durum == "Sipariş Alındı")">Sipariş Alındı</option>
+                                    <option value="Hazırlanıyor" selected="@(siparis.Durum == "Hazırlanıyor")">Hazırlanıyor</option>
+                                    <option value="Kargolandı" selected="@(siparis.Durum == "Kargolandı")">Kargolandı</option>
+                                    <option value="Teslim Edildi" selected="@(siparis.Durum == "Teslim Edildi")">Teslim Edildi</option>
+                                    <option value="İptal Edildi" selected="@(siparis.Durum == "İptal Edildi")">İptal Edildi</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Güncelle</button>
+                            </form>
+
+                            <form asp-controller="Admin" asp-action="SiparisSil" method="post" onsubmit="return confirm('Bu siparişi kalıcı olarak silmek istediğinize emin misiniz?');">
+                                <input type="hidden" name="id" value="@siparis.Id" />
+                                <button type="submit" class="btn btn-sm btn-danger">Siparişi Sil</button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         }

@@ -23,6 +23,8 @@ namespace WebApplication1.Models
 
         public DateTime SiparisTarihi { get; set; } = DateTime.Now;
 
+        public string Durum { get; set; } = "Sipariş Alındı";
+
         public List<SiparisDetay> Detaylar { get; set; } = new();
     }
 }

@@ -84,5 +84,51 @@ namespace WebApplication1.Controllers
 
             return View(siparisler);
         }
+
+        [HttpPost]
+        public IActionResult SiparisDurumGuncelle(int id, string durum)
+        {
+            if (HttpContext.Session.GetString("AdminGiris") != "true")
+            {
+                return RedirectToAction("Giris");
+            }
+
+            var siparis = _context.Siparisler.Find(id);
+            if (siparis == null)
+            {
+                return NotFound();
+            }
+
+            siparis.Durum = durum;
+            _context.SaveChanges();
+
+            TempData["basarili"] = $"{siparis.SiparisKodu} numaralı siparişin durumu '{durum}' olarak güncellendi.";
+            return RedirectToAction("Siparisler");
+        }
+
+        [HttpPost]
+        public IActionResult SiparisSil(int id)
+        {
+            if (HttpContext.Session.GetString("AdminGiris") != "true")
+            {
+                return RedirectToAction("Giris");
+            }
+
+            var siparis = _context.Siparisler
+                .Include(s => s.Detaylar)
+                .FirstOrDefault(s => s.Id == id);
+
+            if (siparis == null)
+            {
+                return NotFound();
+            }
+
+            _context.SiparisDetaylari.RemoveRange(siparis.Detaylar);
+            _context.Siparisler.Remove(siparis);
+            _context.SaveChanges();
+
+            TempData["basarili"] = $"{siparis.SiparisKodu} numaralı sipariş silindi.";
+            return RedirectToAction("Siparisler");
+        }
     }
 }
